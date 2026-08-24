@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎀 Tatlı Sürpriz Zarf</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #1a0b0b;
+            font-family: 'Segoe UI', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ----- ANA KART (Pembe Tatlı) ----- */
+        .card {
+            background: linear-gradient(145deg, #ffe4ec, #ffb6c9);
+            padding: 3rem 4rem;
+            border-radius: 70px 20px 70px 20px;
+            box-shadow: 0 20px 40px rgba(255, 105, 135, 0.6), 0 0 0 8px #ff8da1, 0 0 0 12px #ffb3c6;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 10;
+            border: 4px dashed #ff4d6d;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            color: #6b1e2f;
+            text-shadow: 4px 4px 0 #ffb0c0, 0 0 10px #ffd9e2;
+            letter-spacing: 2px;
+            margin-bottom: 0.2rem;
+        }
+
+        .alt-baslik {
+            font-size: 1.2rem;
+            color: #a1324b;
+            background: rgba(255, 255, 255, 0.5);
+            display: inline-block;
+            padding: 0.3rem 1.8rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            margin-bottom: 1.8rem;
+            border: 2px solid #ff7a9b;
+        }
+
+        /* ----- ZARF TASARIMI ----- */
+        .zarf-container {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            margin: 10px 0;
+            transition: 0.3s;
+        }
+
+        .zarf-container:hover {
+            transform: scale(1.03) rotate(-1deg);
+        }
+
+        .zarf {
+            width: 220px;
+            height: 150px;
+            background: #ff3b6f;
+            border-radius: 12px 12px 80px 80px;
+            box-shadow: 0 12px 0 #a0224a, 0 8px 20px rgba(255, 50, 80, 0.5);
+            border: 4px solid #ff94b4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        /* Zarfın üst kapağı (üçgen) */
+        .zarf::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 110px solid transparent;
+            border-right: 110px solid transparent;
+            border-top: 70px solid #ff5a82;
+            border-radius: 8px 8px 0 0;
+            filter: drop-shadow(0 -4px 6px rgba(255, 80, 120, 0.3));
+        }
+
+        /* Zarfın üzerindeki "Aç" yazısı */
+        .zarf span {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #fff9e6;
+            text-shadow: 0 6px 0 #a0224a, 0 0 20px #ffb0c0;
+            letter-spacing: 4px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Zarf açıldığında değişen stil */
+        .zarf.acik {
+            background: #ff85a2;
+            border-radius: 12px;
+            box-shadow: 0 6px 0 #a0224a, 0 8px 20px rgba(255, 50, 80, 0.5);
+        }
+
+        .zarf.acik::before {
+            display: none;
+        }
+
+        .zarf.acik span {
+            font-size: 3rem;
+        }
+
+        /* ----- MESAJ KUTUSU (başlangıçta gizli) ----- */
+        .message-box {
+            display: none;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 0.5rem 0;
+        }
+
+        .message-box h2 {
+            font-size: 2rem;
+            color: #4f0f1f;
+            background: rgba(255, 240, 245, 0.85);
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+            border: 4px solid #ff4d6d;
+            box-shadow: 0 6px 0 #b02a44;
+            margin-bottom: 1.2rem;
+        }
+
+        .message-box p {
+            font-size: 1.5rem;
+            color: #2e0d16;
+            font-weight: bold;
+            background: #ffeeee;
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            border: 3px solid #ff7a9b;
+            margin: 0.5rem 0 1.2rem 0;
+        }
+
+        /* ----- BUTONLAR ----- */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2.8rem;
+            font-size: 1.6rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 60px;
+            background: #ff85a2;
+            color: #2b0d14;
+            box-shadow: 0 8px 0 #9f3d54, 0 6px 16px #ff4d7a;
+            transition: 0.08s linear;
+            cursor: pointer;
+            border: 3px solid #ffe3ea;
+            letter-spacing: 1px;
+            min-width: 140px;
+        }
+
+        .btn-evet {
+            background: #ff3f6c;
+            color: white;
+            text-shadow: 0 2px 0 #6b1e2f;
+            box-shadow: 0 8px 0 #811f39, 0 6px 20px #ff3f6c;
+        }
+
+        .btn-hayir {
+            background: #b0b0b0;
+            color: #2f2f2f;
+            box-shadow: 0 8px 0 #6b6b6b, 0 6px 16px #888;
+            position: relative;
+        }
+
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #3f1a24;
+        }
+
+        /* ----- ANİMASYONLAR ----- */
+        @keyframes popIn {
+            0% {
+                transform: scale(0.2) rotate(-12deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* ----- YAĞAN ÇİÇEKLER ----- */
+        .flower {
+            position: fixed;
+            font-size: 3.2rem;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fall linear forwards;
+            filter: drop-shadow(0 8px 16px rgba(255, 80, 120, 0.6));
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-120px) rotate(0deg) scale(0.6);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(1.2);
+                opacity: 0.2;
+            }
+        }
+
+        /* ----- MOBİL UYUM ----- */
+        @media (max-width: 550px) {
+            .card {
+                padding: 2rem 1.2rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .zarf {
+                width: 160px;
+                height: 110px;
+            }
+            .zarf::before {
+                border-left-width: 80px;
+                border-right-width: 80px;
+                border-top-width: 50px;
+            }
+            .zarf span {
+                font-size: 2rem;
+            }
+            .message-box h2 {
+                font-size: 1.4rem;
+            }
+            .message-box p {
+                font-size: 1.2rem;
+            }
+            .btn {
+                font-size: 1.2rem;
+                padding: 0.6rem 1.2rem;
+                min-width: 100px;
+            }
+            .btn-group {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🎀 ANA KART -->
+    <div class="card" id="card">
+        <h1>🎀 Tatlı Sürpriz 🎀</h1>
+        <div class="alt-baslik">
+            ✨ İçinde ne var? ✨
+        </div>
+
+        <!-- ZARF -->
+        <div class="zarf-container" id="zarfContainer">
+            <div class="zarf" id="zarf">
+                <span>✉️ Aç</span>
+            </div>
+        </div>
+
+        <!-- ZARF AÇILINCA GÖRÜNEN MESAJ -->
+        <div class="message-box" id="messageBox">
+            <h2>🎉 Sürpriz! 🎉</h2>
+            <p>
+                🌸 Tatlı ellerin ile Valorant'a girer misin? 🌸
+            </p>
+            <div class="btn-group">
+                <button class="btn btn-evet" id="evetBtn">Evet 🎮</button>
+                <button class="btn btn-hayir" id="hayirBtn">Hayır 😿</button>
+            </div>
+            <div style="margin-top: 18px; font-size: 1.2rem; color: #8f2a44; background: #ffe2ea; padding: 0.2rem 1.2rem; border-radius: 40px; display: inline-block;">
+                💖 ✨ 🌸 💖 ✨
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const zarf = document.getElementById('zarf');
+            const zarfContainer = document.getElementById('zarfContainer');
+            const messageBox = document.getElementById('messageBox');
+            const hayirBtn = document.getElementById('hayirBtn');
+            const evetBtn = document.getElementById('evetBtn');
+
+            let flowerInterval = null;
+            let flowerTimeout = null;
+            let isOpened = false;
+
+            // ----- ZARFI AÇ -----
+            function openZarf() {
+                if (isOpened) return;
+                isOpened = true;
+
+                // Zarf stilini değiştir
+                zarf.classList.add('acik');
+                zarf.querySelector('span').textContent = '💌 Açıldı!';
+
+                // Mesajı göster
+                setTimeout(() => {
+                    messageBox.style.display = 'block';
+                }, 300);
+
+                // Çiçek yağdır
+                startFlowerRain();
+
+                // 8 saniye sonra yağmur dursun
+                if (flowerTimeout) clearTimeout(flowerTimeout);
+                flowerTimeout = setTimeout(() => {
+                    stopFlowerRain();
+                }, 8000);
+            }
+
+            // ----- ÇİÇEK YAĞMURU -----
+            function startFlowerRain() {
+                if (flowerInterval) return;
+                const flowers = ['🌸', '🌺', '🌷', '🌹', '🌸', '🌼', '💖', '✨', '🎀', '🌸', '🌺', '💕'];
+
+                flowerInterval = setInterval(() => {
+                    const flower = document.createElement('div');
+                    flower.className = 'flower';
+                    flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                    flower.style.left = Math.random() * 100 + 'vw';
+                    const size = 2.2 + Math.random() * 2.8;
+                    flower.style.fontSize = size + 'rem';
+                    const duration = 2.8 + Math.random() * 2.8;
+                    flower.style.animationDuration = duration + 's';
+                    flower.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    document.body.appendChild(flower);
+                    setTimeout(() => {
+                        if (flower.parentNode) flower.remove();
+                    }, duration * 1000 + 100);
+                }, 180);
+            }
+
+            function stopFlowerRain() {
+                if (flowerInterval) {
+                    clearInterval(flowerInterval);
+                    flowerInterval = null;
+                }
+            }
+
+            // ----- "HAYIR" BUTONU KAÇIŞ -----
+            function moveHayirBtn() {
+                if (!hayirBtn) return;
+                const card = document.getElementById('card');
+                const cardRect = card.getBoundingClientRect();
+                const btnWidth = hayirBtn.offsetWidth || 140;
+                const btnHeight = hayirBtn.offsetHeight || 60;
+                const maxX = cardRect.width - btnWidth - 20;
+                const maxY = cardRect.height - btnHeight - 20;
+                let newX = Math.random() * maxX;
+                let newY = Math.random() * maxY;
+                hayirBtn.style.position = 'absolute';
+                hayirBtn.style.left = newX + 'px';
+                hayirBtn.style.top = newY + 'px';
+                hayirBtn.style.transform = `rotate(${Math.random() * 10 - 5}deg)`;
+                hayirBtn.style.zIndex = 20;
+                hayirBtn.style.display = 'inline-block';
+            }
+
+            // ----- OLAY DİNLEYİCİLER -----
+
+            // Zarf'a tıklayınca aç
+            zarfContainer.addEventListener('click', openZarf);
+
+            // Hayır butonu kaçış
+            hayirBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                moveHayirBtn();
+                hayirBtn.style.background = '#ff85a2';
+                hayirBtn.style.color = '#2b0d14';
+                hayirBtn.textContent = '😿 Neden?';
+                setTimeout(() => {
+                    hayirBtn.textContent = 'Hayır 😿';
+                }, 800);
+            });
+
+            hayirBtn.addEventListener('mouseenter', function(e) {
+                if (hayirBtn.style.display !== 'none') {
+                    moveHayirBtn();
+                }
+            });
+
+            hayirBtn.addEventListener('focus', function() {
+                moveHayirBtn();
+            });
+
+            // Evet butonu
+            evetBtn.addEventListener('click', function() {
+                alert('🌸✨ Harika! Valorant\'ta görüşürüz! 🎮💖');
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        const flower = document.createElement('div');
+                        flower.className = 'flower';
+                        flower.textContent = ['🌸', '💖', '✨', '🎀', '🌺', '🌷'][Math.floor(Math.random() * 6)];
+                        flower.style.left = Math.random() * 100 + 'vw';
+                        flower.style.fontSize = (2 + Math.random() * 3) + 'rem';
+                        flower.style.animationDuration = (2 + Math.random() * 3) + 's';
+                        document.body.appendChild(flower);
+                        setTimeout(() => {
+                            if (flower.parentNode) flower.remove();
+                        }, 5000);
+                    }, i * 80);
+                }
+            });
+
+            // Sayfa yüklenince hayır butonunu konumlandır
+            window.addEventListener('load', function() {
+                setTimeout(() => {
+                    moveHayirBtn();
+                }, 300);
+            });
+
+            window.addEventListener('resize', function() {
+                if (hayirBtn.style.position === 'absolute') {
+                    moveHayirBtn();
+                }
+            });
+
+            console.log('💌 Tatlı sürpriz zarfı hazır! Açmak için tıkla! 💌');
+        })();
+    </script>
+</body>
+</html>
